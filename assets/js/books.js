@@ -28,3 +28,5 @@ const BOOKS = [
   { slug: "techniques-prise-de-parole", title: "Techniques de prise de parole", category: "Emploi, Langues & Soft Skills", price: 0, checkoutUrl: "#" },
   { slug: "techniques-recherche-emploi", title: "Techniques de recherche d'emploi", category: "Emploi, Langues & Soft Skills", price: 0, checkoutUrl: "#" }
 ];
+
+window.BOOKS = BOOKS;
