@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Détail de la formation — NAH Books</title>
+  <title>Acheter ce livre — NAH Books</title>
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -12,7 +12,6 @@
       <a href="index.html" class="brand">NAH Books</a>
       <nav class="nav">
         <a href="index.html">Catalogue</a>
-        <a href="packs.html">Packs</a>
       </nav>
     </div>
   </header>
@@ -29,14 +28,14 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>NAH Books — Livraison numérique après confirmation de paiement.</p>
-      <a href="packs.html">Voir les packs thématiques →</a>
+      <p>NAH Books — Vente à l'unité • Livraison numérique après confirmation de paiement.</p>
     </div>
   </footer>
 
   <script src="assets/js/books.js"></script>
   <script>
     (function () {
+      const WHATSAPP_NUMBER = "261347213948"; // Remplacez par votre numéro sans + ni espaces
       const books = Array.isArray(window.BOOKS) ? window.BOOKS : [];
       const container = document.getElementById("bookDetail");
       const params = new URLSearchParams(window.location.search);
@@ -53,9 +52,9 @@
         container.innerHTML = `
           <div>
             <span class="badge">Introuvable</span>
-            <h2>Formation introuvable</h2>
+            <h2>Livre introuvable</h2>
             <p style="color: var(--muted); margin: 0.75rem 0 1.25rem;">
-              Cette référence n'existe pas dans le catalogue ou le lien est incomplet.
+              Ce livre n'existe pas dans le catalogue ou le lien est incomplet.
             </p>
             <a href="index.html" class="btn btn-primary">Revenir au catalogue</a>
           </div>
@@ -65,13 +64,13 @@
 
       document.title = `${book.title} — NAH Books`;
       const coverPath = `assets/covers/${book.slug}.jpg`;
-      const whatsappText = encodeURIComponent(
-        `Bonjour NAH Books, je souhaite commander : ${book.title} (${formatPrice(book.price)}).`
+      const message = encodeURIComponent(
+        `Bonjour NAH Books, je souhaite acheter uniquement ce livre : "${book.title}" (${formatPrice(book.price)}) — Réf : ${book.slug}.`
       );
       const buyLink =
         book.checkoutUrl && book.checkoutUrl !== "#"
           ? book.checkoutUrl
-          : `https://wa.me/?text=${whatsappText}`;
+          : `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 
       container.innerHTML = `
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; align-items: start;">
@@ -88,14 +87,14 @@
             <h1 style="font-size: 1.6rem; line-height: 1.25; margin-bottom: 0.75rem;">${book.title}</h1>
             <p class="price" style="font-size: 1.35rem; margin-bottom: 1rem;">${formatPrice(book.price)}</p>
             <p style="color: var(--muted); margin-bottom: 1.25rem;">
-              Document numérique au format PDF livré après confirmation du règlement.
+              Achat à l'unité • Fichier PDF envoyé après confirmation de votre paiement.
               Référence : <code>${book.slug}</code>.
             </p>
             <div class="card-actions">
               <a href="${buyLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                Commander cette formation
+                Acheter ce livre
               </a>
-              <a href="index.html" class="btn btn-secondary">Tous les livres</a>
+              <a href="index.html" class="btn btn-secondary">Voir les autres livres</a>
             </div>
           </div>
         </div>
