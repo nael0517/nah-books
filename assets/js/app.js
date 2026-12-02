@@ -48,7 +48,7 @@
 
     grid.innerHTML = filtered
       .map((book) => {
-        const coverPath = `assets/covers/${book.slug}.jpg`;
+        const coverPath = `assets/covers/${book.slug}.png`;
         const detailUrl = `livre.html?slug=${encodeURIComponent(book.slug)}`;
         const buyUrl = book.checkoutUrl && book.checkoutUrl !== "#" ? book.checkoutUrl : detailUrl;
 
