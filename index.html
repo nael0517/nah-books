@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAH Books — Catalogue de formations & livres numériques</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">NAH Books</a>
+      <nav class="nav">
+        <a href="index.html" class="active">Catalogue</a>
+        <a href="packs.html">Packs</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Formations et livres numériques prêts à l'emploi</h1>
+      <p>
+        28 guides pratiques classés par thématique pour développer vos compétences en informatique,
+        bureautique, business, langues et métiers pratiques.
+      </p>
+      <div class="controls">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Rechercher un livre (ex. : Python, Excel, Freelance...)"
+          aria-label="Rechercher un livre"
+        />
+        <select id="categorySelect" aria-label="Filtrer par catégorie">
+          <option value="all">Toutes les catégories</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section">
+    <div class="catalog-meta">
+      <p id="resultsCount">Chargement du catalogue...</p>
+    </div>
+    <div id="booksGrid" class="grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>NAH Books — Livraison numérique après confirmation de paiement.</p>
+      <a href="packs.html">Découvrir les packs thématiques →</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/books.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
