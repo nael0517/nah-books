@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Acheter ce livre — NAH Books</title>
+  <title>Détails du livre — NAH Books</title>
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -22,7 +22,7 @@
     </p>
 
     <div id="bookDetail" class="card" style="gap: 1.5rem;">
-      <p>Chargement des informations...</p>
+      <p>Chargement des détails du livre...</p>
     </div>
   </main>
 
@@ -35,7 +35,7 @@
   <script src="assets/js/books.js"></script>
   <script>
     (function () {
-      const WHATSAPP_NUMBER = "261347213948"; // Remplacez par votre numéro sans + ni espaces
+      const WHATSAPP_NUMBER = "261XXXXXXXXX"; // Remplacez par votre numéro sans + ni espaces
       const books = Array.isArray(window.BOOKS) ? window.BOOKS : [];
       const container = document.getElementById("bookDetail");
       const params = new URLSearchParams(window.location.search);
@@ -64,8 +64,13 @@
 
       document.title = `${book.title} — NAH Books`;
       const coverPath = `assets/covers/${book.slug}.png`;
+      const descriptionText =
+        book.description && book.description.trim() !== ""
+          ? book.description
+          : `Guide pratique complet sur « ${book.title} » dans la catégorie ${book.category}. Conçu pour apprendre efficacement et appliquer directement les notions clés sur le terrain.`;
+
       const message = encodeURIComponent(
-        `Bonjour NAH Books, je souhaite acheter uniquement ce livre : "${book.title}" (${formatPrice(book.price)}) — Réf : ${book.slug}.`
+        `Bonjour NAH Books, je souhaite commander ce livre à l'unité : "${book.title}" (${formatPrice(book.price)}) — Réf : ${book.slug}.`
       );
       const buyLink =
         book.checkoutUrl && book.checkoutUrl !== "#"
@@ -73,28 +78,39 @@
           : `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 
       container.innerHTML = `
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; align-items: start;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.75rem; align-items: start;">
           <div>
             <img
               src="${coverPath}"
-              alt="${book.title}"
+              alt="Jaquette de ${book.title}"
               class="card-cover"
+              style="aspect-ratio: 3 / 4; object-fit: cover;"
               onerror="this.style.display='none'"
             />
           </div>
+
           <div>
             <span class="badge">${book.category}</span>
-            <h1 style="font-size: 1.6rem; line-height: 1.25; margin-bottom: 0.75rem;">${book.title}</h1>
-            <p class="price" style="font-size: 1.35rem; margin-bottom: 1rem;">${formatPrice(book.price)}</p>
-            <p style="color: var(--muted); margin-bottom: 1.25rem;">
-              Achat à l'unité • Fichier PDF envoyé après confirmation de votre paiement.
-              Référence : <code>${book.slug}</code>.
-            </p>
+            <h1 style="font-size: 1.65rem; line-height: 1.25; margin-bottom: 0.65rem;">${book.title}</h1>
+            <p class="price" style="font-size: 1.4rem; margin-bottom: 1.1rem;">${formatPrice(book.price)}</p>
+
+            <div style="margin-bottom: 1.25rem;">
+              <h2 style="font-size: 1rem; margin-bottom: 0.4rem;">Présentation & détails</h2>
+              <p style="color: var(--muted);">${descriptionText}</p>
+            </div>
+
+            <ul style="list-style: none; display: grid; gap: 0.45rem; color: var(--muted); font-size: 0.92rem; margin-bottom: 1.4rem; padding: 0.9rem; background: var(--surface-2); border-radius: 8px; border: 1px solid var(--border);">
+              <li><strong style="color: var(--text);">Formule :</strong> Achat à l'unité</li>
+              <li><strong style="color: var(--text);">Format :</strong> Livre numérique (PDF)</li>
+              <li><strong style="color: var(--text);">Livraison :</strong> Envoi direct après confirmation du paiement</li>
+              <li><strong style="color: var(--text);">Référence :</strong> <code>${book.slug}</code></li>
+            </ul>
+
             <div class="card-actions">
               <a href="${buyLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                Acheter ce livre
+                Commander ce livre
               </a>
-              <a href="index.html" class="btn btn-secondary">Voir les autres livres</a>
+              <a href="index.html" class="btn btn-secondary">Autres livres</a>
             </div>
           </div>
         </div>
