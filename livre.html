@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Détail de la formation — NAH Books</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">NAH Books</a>
+      <nav class="nav">
+        <a href="index.html">Catalogue</a>
+        <a href="packs.html">Packs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <p style="margin-bottom: 1.5rem;">
+      <a href="index.html" class="btn btn-secondary">← Retour au catalogue</a>
+    </p>
+
+    <div id="bookDetail" class="card" style="gap: 1.5rem;">
+      <p>Chargement des informations...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>NAH Books — Livraison numérique après confirmation de paiement.</p>
+      <a href="packs.html">Voir les packs thématiques →</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/books.js"></script>
+  <script>
+    (function () {
+      const books = Array.isArray(window.BOOKS) ? window.BOOKS : [];
+      const container = document.getElementById("bookDetail");
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug");
+
+      function formatPrice(price) {
+        if (!price || Number(price) <= 0) return "Tarif à définir";
+        return `${Number(price).toLocaleString("fr-FR")} Ar`;
+      }
+
+      const book = books.find((item) => item.slug === slug);
+
+      if (!book) {
+        container.innerHTML = `
+          <div>
+            <span class="badge">Introuvable</span>
+            <h2>Formation introuvable</h2>
+            <p style="color: var(--muted); margin: 0.75rem 0 1.25rem;">
+              Cette référence n'existe pas dans le catalogue ou le lien est incomplet.
+            </p>
+            <a href="index.html" class="btn btn-primary">Revenir au catalogue</a>
+          </div>
+        `;
+        return;
+      }
+
+      document.title = `${book.title} — NAH Books`;
+      const coverPath = `assets/covers/${book.slug}.jpg`;
+      const whatsappText = encodeURIComponent(
+        `Bonjour NAH Books, je souhaite commander : ${book.title} (${formatPrice(book.price)}).`
+      );
+      const buyLink =
+        book.checkoutUrl && book.checkoutUrl !== "#"
+          ? book.checkoutUrl
+          : `https://wa.me/?text=${whatsappText}`;
+
+      container.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; align-items: start;">
+          <div>
+            <img
+              src="${coverPath}"
+              alt="${book.title}"
+              class="card-cover"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div>
+            <span class="badge">${book.category}</span>
+            <h1 style="font-size: 1.6rem; line-height: 1.25; margin-bottom: 0.75rem;">${book.title}</h1>
+            <p class="price" style="font-size: 1.35rem; margin-bottom: 1rem;">${formatPrice(book.price)}</p>
+            <p style="color: var(--muted); margin-bottom: 1.25rem;">
+              Document numérique au format PDF livré après confirmation du règlement.
+              Référence : <code>${book.slug}</code>.
+            </p>
+            <div class="card-actions">
+              <a href="${buyLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Commander cette formation
+              </a>
+              <a href="index.html" class="btn btn-secondary">Tous les livres</a>
+            </div>
+          </div>
+        </div>
+      `;
+    })();
+  </script>
+</body>
+</html>
