@@ -4,19 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Packs thématiques — NAH Books</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">NAH Books</a>
+      <a href="index.html" class="brand" style="display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none;">
+        <img src="assets/images/logo.jpg" alt="Logo NAH Books" style="height: 40px; width: auto; border-radius: 6px; object-fit: contain;" />
+        <span>NAH Books</span>
+      </a>
       <nav class="nav">
         <a href="index.html">Catalogue</a>
         <a href="packs.html" class="active">Packs</a>
       </nav>
     </div>
   </header>
-
+ 
   <section class="hero">
     <div class="container">
       <h1>Packs thématiques</h1>
@@ -25,18 +32,18 @@
       </p>
     </div>
   </section>
-
+ 
   <main class="container section">
     <div id="packsGrid" class="grid"></div>
   </main>
-
+ 
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>NAH Books — Livraison numérique après confirmation de paiement.</p>
       <a href="index.html">← Retour au catalogue complet</a>
     </div>
   </footer>
-
+ 
   <script>
     (function () {
       const packs = [
@@ -82,7 +89,7 @@
           ]
         }
       ];
-
+ 
       const grid = document.getElementById("packsGrid");
       grid.innerHTML = packs
         .map((pack) => {
@@ -95,12 +102,12 @@
               <div>
                 <span class="badge">${pack.tag}</span>
                 <h2>${pack.name}</h2>
-                <ul style="margin: 0.85rem 0 0 1.15rem; color: var(--muted); font-size: 0.92rem;">
+                <ul style="margin: 0.85rem 0 0 1.15rem; color: var(--muted); font-size: 0.92rem; display: grid; gap: 0.3rem;">
                   ${listHtml}
                 </ul>
               </div>
               <div class="card-actions">
-                <a href="https://wa.me/?text=${msg}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <a href="https://wa.me/261347213948?text=${msg}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                   Demander ce pack
                 </a>
               </div>
@@ -112,3 +119,4 @@
   </script>
 </body>
 </html>
+ 
