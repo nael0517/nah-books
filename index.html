@@ -29,31 +29,43 @@
   </header>
  
   <section class="hero">
-    <div class="container">
-      <h1>Livres numériques vendus à l'unité</h1>
-      <p>
-        Choisissez le livre dont vous avez besoin parmi 28 guides pratiques en informatique,
-        bureautique, business, langues et métiers pratiques.
-      </p>
-      <div class="controls">
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Rechercher un livre (ex. : Python, Excel, Freelance...)"
-          aria-label="Rechercher un livre"
-        />
-        <select id="categorySelect" aria-label="Filtrer par catégorie">
-          <option value="all">Toutes les catégories</option>
-        </select>
+    <div class="container hero-grid">
+      <div>
+        <h1>Apprenez avec des guides pratiques, livrés en PDF</h1>
+        <p>Informatique, bureautique, business, langues et métiers pratiques : choisissez le livre dont vous avez besoin et recevez-le après confirmation du paiement.</p>
+        <div class="controls">
+          <input type="search" id="searchInput" placeholder="Rechercher un livre (ex. : Python, Excel, Freelance...)" aria-label="Rechercher un livre" />
+          <select id="categorySelect" aria-label="Filtrer par catégorie"><option value="all">Toutes les catégories</option></select>
+        </div>
+        <div class="stats">
+          <div><strong id="statBooks">–</strong><span>guides pratiques</span></div>
+          <div><strong id="statCats">–</strong><span>catégories</span></div>
+          <div><strong>PDF</strong><span>livraison numérique</span></div>
+        </div>
       </div>
+      <div class="stack" id="heroStack" aria-hidden="true"></div>
     </div>
   </section>
  
   <main class="container section">
-    <div class="catalog-meta">
-      <p id="resultsCount">Chargement du catalogue...</p>
-    </div>
+    <div id="chips" class="chips" role="group" aria-label="Catégories"></div>
+    <div class="catalog-meta"><p id="resultsCount">Chargement du catalogue...</p></div>
     <div id="booksGrid" class="grid"></div>
+ 
+    <section style="margin-top: 4rem;">
+      <h2 style="font-size: 1.7rem;">Comment commander</h2>
+      <ol class="steps">
+        <li><h3>Choisissez votre livre</h3><p>Parcourez le catalogue ou utilisez la recherche.</p></li>
+        <li><h3>Écrivez-nous sur WhatsApp</h3><p>Le bouton Commander prépare le message pour vous.</p></li>
+        <li><h3>Payez</h3><p>Nous vous indiquons les moyens de paiement disponibles.</p></li>
+        <li><h3>Recevez votre PDF</h3><p>Envoi direct dès que le paiement est confirmé.</p></li>
+      </ol>
+    </section>
+ 
+    <aside class="promo">
+      <div><h2>Besoin de plusieurs livres ?</h2><p>Nos packs regroupent des formations complémentaires par domaine.</p></div>
+      <a href="packs.html" class="btn btn-primary">Voir les packs</a>
+    </aside>
   </main>
  
   <footer class="site-footer">
